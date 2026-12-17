@@ -149,3 +149,20 @@ Create Task / Reminder ---> Notification (Telegram / Email)
 v
 Dashboard (Next.js): triaged inbox, tasks, analytics
 >>>>>>> 1a0ded59617bd97759bc726cfdb460642752dca9
+
+## Environment Configuration
+
+Copy `.env.example` to `.env` and fill in your local values before running the app or Prisma commands. **Never commit `.env` or actual credentials to version control.**
+
+### Database Connections (Neon PostgreSQL)
+
+OneMail uses two PostgreSQL connection strings pointing to the **exact same Neon branch** (for example, your `dev` branch):
+
+| Variable | Used By | Connection Type | How to Obtain in Neon |
+|---|---|---|---|
+| `DATABASE_URL` | Application runtime (`lib/prisma.ts` via `@prisma/adapter-pg`) | **Pooled** (`-pooler` hostname) | Neon Dashboard → Project → Branch → **Connect** → check **Connection pooling** |
+| `DIRECT_URL` | Prisma CLI (`prisma.config.ts`: `migrate`, `validate`, `generate`, `studio`) | **Direct** (non-pooled hostname) | Neon Dashboard → Project → **same Branch** → **Connect** → uncheck **Connection pooling** |
+
+- **Why two URLs:** Serverless/runtime queries benefit from PgBouncer connection pooling (`DATABASE_URL`), whereas Prisma schema migrations require a direct PostgreSQL session (`DIRECT_URL`) for DDL statements and advisory locks.
+- **Branch alignment:** Ensure both `DATABASE_URL` and `DIRECT_URL` reference the exact same Neon project, branch, and database name so migrations apply to the database the app queries.
+- **Build & CI scripts:** `npm run build` executes `next build` only and does not invoke Prisma CLI. If you add CI or deployment build steps that run `npx prisma migrate deploy` or `npx prisma generate`, both `DIRECT_URL` (for Prisma CLI) and runtime variables (`DATABASE_URL`, `AUTH_SECRET`, `AUTH_GOOGLE_ID`, `AUTH_GOOGLE_SECRET`) must be configured in that environment.

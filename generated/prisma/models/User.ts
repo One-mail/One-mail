@@ -203,6 +203,7 @@ export type UserWhereInput = {
   emails?: Prisma.EmailListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
   reminders?: Prisma.ReminderListRelationFilter
+  aiAnalyses?: Prisma.AIAnalysisListRelationFilter
   syncState?: Prisma.XOR<Prisma.SyncStateNullableScalarRelationFilter, Prisma.SyncStateWhereInput> | null
 }
 
@@ -219,6 +220,7 @@ export type UserOrderByWithRelationInput = {
   emails?: Prisma.EmailOrderByRelationAggregateInput
   tasks?: Prisma.TaskOrderByRelationAggregateInput
   reminders?: Prisma.ReminderOrderByRelationAggregateInput
+  aiAnalyses?: Prisma.AIAnalysisOrderByRelationAggregateInput
   syncState?: Prisma.SyncStateOrderByWithRelationInput
 }
 
@@ -238,6 +240,7 @@ export type UserWhereUniqueInput = Prisma.AtLeast<{
   emails?: Prisma.EmailListRelationFilter
   tasks?: Prisma.TaskListRelationFilter
   reminders?: Prisma.ReminderListRelationFilter
+  aiAnalyses?: Prisma.AIAnalysisListRelationFilter
   syncState?: Prisma.XOR<Prisma.SyncStateNullableScalarRelationFilter, Prisma.SyncStateWhereInput> | null
 }, "id" | "email">
 
@@ -280,6 +283,7 @@ export type UserCreateInput = {
   emails?: Prisma.EmailCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutUserInput
   syncState?: Prisma.SyncStateCreateNestedOneWithoutUserInput
 }
 
@@ -296,6 +300,7 @@ export type UserUncheckedCreateInput = {
   emails?: Prisma.EmailUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutUserInput
   syncState?: Prisma.SyncStateUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -312,6 +317,7 @@ export type UserUpdateInput = {
   emails?: Prisma.EmailUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutUserNestedInput
   syncState?: Prisma.SyncStateUpdateOneWithoutUserNestedInput
 }
 
@@ -328,6 +334,7 @@ export type UserUncheckedUpdateInput = {
   emails?: Prisma.EmailUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutUserNestedInput
   syncState?: Prisma.SyncStateUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -454,6 +461,20 @@ export type UserUpdateOneRequiredWithoutEmailsNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutEmailsInput, Prisma.UserUpdateWithoutEmailsInput>, Prisma.UserUncheckedUpdateWithoutEmailsInput>
 }
 
+export type UserCreateNestedOneWithoutAiAnalysesInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiAnalysesInput, Prisma.UserUncheckedCreateWithoutAiAnalysesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiAnalysesInput
+  connect?: Prisma.UserWhereUniqueInput
+}
+
+export type UserUpdateOneRequiredWithoutAiAnalysesNestedInput = {
+  create?: Prisma.XOR<Prisma.UserCreateWithoutAiAnalysesInput, Prisma.UserUncheckedCreateWithoutAiAnalysesInput>
+  connectOrCreate?: Prisma.UserCreateOrConnectWithoutAiAnalysesInput
+  upsert?: Prisma.UserUpsertWithoutAiAnalysesInput
+  connect?: Prisma.UserWhereUniqueInput
+  update?: Prisma.XOR<Prisma.XOR<Prisma.UserUpdateToOneWithWhereWithoutAiAnalysesInput, Prisma.UserUpdateWithoutAiAnalysesInput>, Prisma.UserUncheckedUpdateWithoutAiAnalysesInput>
+}
+
 export type UserCreateNestedOneWithoutTasksInput = {
   create?: Prisma.XOR<Prisma.UserCreateWithoutTasksInput, Prisma.UserUncheckedCreateWithoutTasksInput>
   connectOrCreate?: Prisma.UserCreateOrConnectWithoutTasksInput
@@ -508,6 +529,7 @@ export type UserCreateWithoutAccountsInput = {
   emails?: Prisma.EmailCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutUserInput
   syncState?: Prisma.SyncStateCreateNestedOneWithoutUserInput
 }
 
@@ -523,6 +545,7 @@ export type UserUncheckedCreateWithoutAccountsInput = {
   emails?: Prisma.EmailUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutUserInput
   syncState?: Prisma.SyncStateUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -554,6 +577,7 @@ export type UserUpdateWithoutAccountsInput = {
   emails?: Prisma.EmailUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutUserNestedInput
   syncState?: Prisma.SyncStateUpdateOneWithoutUserNestedInput
 }
 
@@ -569,6 +593,7 @@ export type UserUncheckedUpdateWithoutAccountsInput = {
   emails?: Prisma.EmailUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutUserNestedInput
   syncState?: Prisma.SyncStateUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -584,6 +609,7 @@ export type UserCreateWithoutThreadsInput = {
   emails?: Prisma.EmailCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutUserInput
   syncState?: Prisma.SyncStateCreateNestedOneWithoutUserInput
 }
 
@@ -599,6 +625,7 @@ export type UserUncheckedCreateWithoutThreadsInput = {
   emails?: Prisma.EmailUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutUserInput
   syncState?: Prisma.SyncStateUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -630,6 +657,7 @@ export type UserUpdateWithoutThreadsInput = {
   emails?: Prisma.EmailUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutUserNestedInput
   syncState?: Prisma.SyncStateUpdateOneWithoutUserNestedInput
 }
 
@@ -645,6 +673,7 @@ export type UserUncheckedUpdateWithoutThreadsInput = {
   emails?: Prisma.EmailUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutUserNestedInput
   syncState?: Prisma.SyncStateUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -660,6 +689,7 @@ export type UserCreateWithoutEmailsInput = {
   threads?: Prisma.ThreadCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutUserInput
   syncState?: Prisma.SyncStateCreateNestedOneWithoutUserInput
 }
 
@@ -675,6 +705,7 @@ export type UserUncheckedCreateWithoutEmailsInput = {
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutUserInput
   syncState?: Prisma.SyncStateUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -706,6 +737,7 @@ export type UserUpdateWithoutEmailsInput = {
   threads?: Prisma.ThreadUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutUserNestedInput
   syncState?: Prisma.SyncStateUpdateOneWithoutUserNestedInput
 }
 
@@ -719,6 +751,87 @@ export type UserUncheckedUpdateWithoutEmailsInput = {
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutUserNestedInput
+  syncState?: Prisma.SyncStateUncheckedUpdateOneWithoutUserNestedInput
+}
+
+export type UserCreateWithoutAiAnalysesInput = {
+  id?: string
+  email: string
+  name?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountCreateNestedManyWithoutUserInput
+  threads?: Prisma.ThreadCreateNestedManyWithoutUserInput
+  emails?: Prisma.EmailCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
+  syncState?: Prisma.SyncStateCreateNestedOneWithoutUserInput
+}
+
+export type UserUncheckedCreateWithoutAiAnalysesInput = {
+  id?: string
+  email: string
+  name?: string | null
+  emailVerified?: Date | string | null
+  image?: string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  accounts?: Prisma.AccountUncheckedCreateNestedManyWithoutUserInput
+  threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutUserInput
+  emails?: Prisma.EmailUncheckedCreateNestedManyWithoutUserInput
+  tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
+  syncState?: Prisma.SyncStateUncheckedCreateNestedOneWithoutUserInput
+}
+
+export type UserCreateOrConnectWithoutAiAnalysesInput = {
+  where: Prisma.UserWhereUniqueInput
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiAnalysesInput, Prisma.UserUncheckedCreateWithoutAiAnalysesInput>
+}
+
+export type UserUpsertWithoutAiAnalysesInput = {
+  update: Prisma.XOR<Prisma.UserUpdateWithoutAiAnalysesInput, Prisma.UserUncheckedUpdateWithoutAiAnalysesInput>
+  create: Prisma.XOR<Prisma.UserCreateWithoutAiAnalysesInput, Prisma.UserUncheckedCreateWithoutAiAnalysesInput>
+  where?: Prisma.UserWhereInput
+}
+
+export type UserUpdateToOneWithWhereWithoutAiAnalysesInput = {
+  where?: Prisma.UserWhereInput
+  data: Prisma.XOR<Prisma.UserUpdateWithoutAiAnalysesInput, Prisma.UserUncheckedUpdateWithoutAiAnalysesInput>
+}
+
+export type UserUpdateWithoutAiAnalysesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUpdateManyWithoutUserNestedInput
+  threads?: Prisma.ThreadUpdateManyWithoutUserNestedInput
+  emails?: Prisma.EmailUpdateManyWithoutUserNestedInput
+  tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
+  syncState?: Prisma.SyncStateUpdateOneWithoutUserNestedInput
+}
+
+export type UserUncheckedUpdateWithoutAiAnalysesInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  email?: Prisma.StringFieldUpdateOperationsInput | string
+  name?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  emailVerified?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  image?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  accounts?: Prisma.AccountUncheckedUpdateManyWithoutUserNestedInput
+  threads?: Prisma.ThreadUncheckedUpdateManyWithoutUserNestedInput
+  emails?: Prisma.EmailUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
   syncState?: Prisma.SyncStateUncheckedUpdateOneWithoutUserNestedInput
@@ -736,6 +849,7 @@ export type UserCreateWithoutTasksInput = {
   threads?: Prisma.ThreadCreateNestedManyWithoutUserInput
   emails?: Prisma.EmailCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutUserInput
   syncState?: Prisma.SyncStateCreateNestedOneWithoutUserInput
 }
 
@@ -751,6 +865,7 @@ export type UserUncheckedCreateWithoutTasksInput = {
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutUserInput
   emails?: Prisma.EmailUncheckedCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutUserInput
   syncState?: Prisma.SyncStateUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -782,6 +897,7 @@ export type UserUpdateWithoutTasksInput = {
   threads?: Prisma.ThreadUpdateManyWithoutUserNestedInput
   emails?: Prisma.EmailUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutUserNestedInput
   syncState?: Prisma.SyncStateUpdateOneWithoutUserNestedInput
 }
 
@@ -797,6 +913,7 @@ export type UserUncheckedUpdateWithoutTasksInput = {
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutUserNestedInput
   emails?: Prisma.EmailUncheckedUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutUserNestedInput
   syncState?: Prisma.SyncStateUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -812,6 +929,7 @@ export type UserCreateWithoutRemindersInput = {
   threads?: Prisma.ThreadCreateNestedManyWithoutUserInput
   emails?: Prisma.EmailCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutUserInput
   syncState?: Prisma.SyncStateCreateNestedOneWithoutUserInput
 }
 
@@ -827,6 +945,7 @@ export type UserUncheckedCreateWithoutRemindersInput = {
   threads?: Prisma.ThreadUncheckedCreateNestedManyWithoutUserInput
   emails?: Prisma.EmailUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutUserInput
   syncState?: Prisma.SyncStateUncheckedCreateNestedOneWithoutUserInput
 }
 
@@ -858,6 +977,7 @@ export type UserUpdateWithoutRemindersInput = {
   threads?: Prisma.ThreadUpdateManyWithoutUserNestedInput
   emails?: Prisma.EmailUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutUserNestedInput
   syncState?: Prisma.SyncStateUpdateOneWithoutUserNestedInput
 }
 
@@ -873,6 +993,7 @@ export type UserUncheckedUpdateWithoutRemindersInput = {
   threads?: Prisma.ThreadUncheckedUpdateManyWithoutUserNestedInput
   emails?: Prisma.EmailUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutUserNestedInput
   syncState?: Prisma.SyncStateUncheckedUpdateOneWithoutUserNestedInput
 }
 
@@ -889,6 +1010,7 @@ export type UserCreateWithoutSyncStateInput = {
   emails?: Prisma.EmailCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisCreateNestedManyWithoutUserInput
 }
 
 export type UserUncheckedCreateWithoutSyncStateInput = {
@@ -904,6 +1026,7 @@ export type UserUncheckedCreateWithoutSyncStateInput = {
   emails?: Prisma.EmailUncheckedCreateNestedManyWithoutUserInput
   tasks?: Prisma.TaskUncheckedCreateNestedManyWithoutUserInput
   reminders?: Prisma.ReminderUncheckedCreateNestedManyWithoutUserInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedCreateNestedManyWithoutUserInput
 }
 
 export type UserCreateOrConnectWithoutSyncStateInput = {
@@ -935,6 +1058,7 @@ export type UserUpdateWithoutSyncStateInput = {
   emails?: Prisma.EmailUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUpdateManyWithoutUserNestedInput
 }
 
 export type UserUncheckedUpdateWithoutSyncStateInput = {
@@ -950,6 +1074,7 @@ export type UserUncheckedUpdateWithoutSyncStateInput = {
   emails?: Prisma.EmailUncheckedUpdateManyWithoutUserNestedInput
   tasks?: Prisma.TaskUncheckedUpdateManyWithoutUserNestedInput
   reminders?: Prisma.ReminderUncheckedUpdateManyWithoutUserNestedInput
+  aiAnalyses?: Prisma.AIAnalysisUncheckedUpdateManyWithoutUserNestedInput
 }
 
 
@@ -963,6 +1088,7 @@ export type UserCountOutputType = {
   emails: number
   tasks: number
   reminders: number
+  aiAnalyses: number
 }
 
 export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
@@ -971,6 +1097,7 @@ export type UserCountOutputTypeSelect<ExtArgs extends runtime.Types.Extensions.I
   emails?: boolean | UserCountOutputTypeCountEmailsArgs
   tasks?: boolean | UserCountOutputTypeCountTasksArgs
   reminders?: boolean | UserCountOutputTypeCountRemindersArgs
+  aiAnalyses?: boolean | UserCountOutputTypeCountAiAnalysesArgs
 }
 
 /**
@@ -1018,6 +1145,13 @@ export type UserCountOutputTypeCountRemindersArgs<ExtArgs extends runtime.Types.
   where?: Prisma.ReminderWhereInput
 }
 
+/**
+ * UserCountOutputType without action
+ */
+export type UserCountOutputTypeCountAiAnalysesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  where?: Prisma.AIAnalysisWhereInput
+}
+
 
 export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
@@ -1032,6 +1166,7 @@ export type UserSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = r
   emails?: boolean | Prisma.User$emailsArgs<ExtArgs>
   tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
   reminders?: boolean | Prisma.User$remindersArgs<ExtArgs>
+  aiAnalyses?: boolean | Prisma.User$aiAnalysesArgs<ExtArgs>
   syncState?: boolean | Prisma.User$syncStateArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["user"]>
@@ -1073,6 +1208,7 @@ export type UserInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = 
   emails?: boolean | Prisma.User$emailsArgs<ExtArgs>
   tasks?: boolean | Prisma.User$tasksArgs<ExtArgs>
   reminders?: boolean | Prisma.User$remindersArgs<ExtArgs>
+  aiAnalyses?: boolean | Prisma.User$aiAnalysesArgs<ExtArgs>
   syncState?: boolean | Prisma.User$syncStateArgs<ExtArgs>
   _count?: boolean | Prisma.UserCountOutputTypeDefaultArgs<ExtArgs>
 }
@@ -1087,6 +1223,7 @@ export type $UserPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs =
     emails: Prisma.$EmailPayload<ExtArgs>[]
     tasks: Prisma.$TaskPayload<ExtArgs>[]
     reminders: Prisma.$ReminderPayload<ExtArgs>[]
+    aiAnalyses: Prisma.$AIAnalysisPayload<ExtArgs>[]
     syncState: Prisma.$SyncStatePayload<ExtArgs> | null
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
@@ -1496,6 +1633,7 @@ export interface Prisma__UserClient<T, Null = never, ExtArgs extends runtime.Typ
   emails<T extends Prisma.User$emailsArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$emailsArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$EmailPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   tasks<T extends Prisma.User$tasksArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$tasksArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$TaskPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   reminders<T extends Prisma.User$remindersArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$remindersArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$ReminderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+  aiAnalyses<T extends Prisma.User$aiAnalysesArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$aiAnalysesArgs<ExtArgs>>): Prisma.PrismaPromise<runtime.Types.Result.GetResult<Prisma.$AIAnalysisPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
   syncState<T extends Prisma.User$syncStateArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.User$syncStateArgs<ExtArgs>>): Prisma.Prisma__SyncStateClient<runtime.Types.Result.GetResult<Prisma.$SyncStatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -2043,6 +2181,30 @@ export type User$remindersArgs<ExtArgs extends runtime.Types.Extensions.Internal
   take?: number
   skip?: number
   distinct?: Prisma.ReminderScalarFieldEnum | Prisma.ReminderScalarFieldEnum[]
+}
+
+/**
+ * User.aiAnalyses
+ */
+export type User$aiAnalysesArgs<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
+  /**
+   * Select specific fields to fetch from the AIAnalysis
+   */
+  select?: Prisma.AIAnalysisSelect<ExtArgs> | null
+  /**
+   * Omit specific fields from the AIAnalysis
+   */
+  omit?: Prisma.AIAnalysisOmit<ExtArgs> | null
+  /**
+   * Choose, which related nodes to fetch as well
+   */
+  include?: Prisma.AIAnalysisInclude<ExtArgs> | null
+  where?: Prisma.AIAnalysisWhereInput
+  orderBy?: Prisma.AIAnalysisOrderByWithRelationInput | Prisma.AIAnalysisOrderByWithRelationInput[]
+  cursor?: Prisma.AIAnalysisWhereUniqueInput
+  take?: number
+  skip?: number
+  distinct?: Prisma.AIAnalysisScalarFieldEnum | Prisma.AIAnalysisScalarFieldEnum[]
 }
 
 /**
