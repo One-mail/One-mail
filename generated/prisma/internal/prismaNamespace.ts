@@ -1126,18 +1126,37 @@ export type EmailScalarFieldEnum = (typeof EmailScalarFieldEnum)[keyof typeof Em
 export const AIAnalysisScalarFieldEnum = {
   id: 'id',
   emailId: 'emailId',
+  userId: 'userId',
+  status: 'status',
+  retryCount: 'retryCount',
+  lastError: 'lastError',
+  type: 'type',
   category: 'category',
   importance: 'importance',
   urgency: 'urgency',
   isActionable: 'isActionable',
   responseRequired: 'responseRequired',
+  shortSummary: 'shortSummary',
+  fullSummary: 'fullSummary',
   summary: 'summary',
+  reasonForAttention: 'reasonForAttention',
+  actionRequired: 'actionRequired',
   senderContext: 'senderContext',
   deadline: 'deadline',
+  deadlineText: 'deadlineText',
+  deadlineConfidence: 'deadlineConfidence',
   eventTitle: 'eventTitle',
   eventStart: 'eventStart',
   eventEnd: 'eventEnd',
+  eventLocation: 'eventLocation',
+  eventIsAllDay: 'eventIsAllDay',
   actionItems: 'actionItems',
+  modelProvider: 'modelProvider',
+  modelVersion: 'modelVersion',
+  promptVersion: 'promptVersion',
+  promptTokens: 'promptTokens',
+  completionTokens: 'completionTokens',
+  costUsd: 'costUsd',
   analyzedAt: 'analyzedAt',
   createdAt: 'createdAt',
   updatedAt: 'updatedAt'
@@ -1294,9 +1313,37 @@ export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$Prisma
 
 
 /**
+ * Reference to a field of type 'AnalysisStatus'
+ */
+export type EnumAnalysisStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnalysisStatus'>
+    
+
+
+/**
+ * Reference to a field of type 'AnalysisStatus[]'
+ */
+export type ListEnumAnalysisStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AnalysisStatus[]'>
+    
+
+
+/**
  * Reference to a field of type 'Boolean'
  */
 export type BooleanFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Boolean'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal'
+ */
+export type DecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal'>
+    
+
+
+/**
+ * Reference to a field of type 'Decimal[]'
+ */
+export type ListDecimalFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Decimal[]'>
     
 
 

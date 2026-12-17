@@ -19,9 +19,10 @@ model User {
   accounts  Account[]
   threads   Thread[]
   emails    Email[]
-  tasks     Task[]
-  reminders Reminder[]
-  syncState SyncState?
+  tasks      Task[]
+  reminders  Reminder[]
+  aiAnalyses AIAnalysis[]
+  syncState  SyncState?
 }
 
 model Account {
@@ -93,26 +94,56 @@ model Email {
   @@index([receivedAt])
 }
 
+enum AnalysisStatus {
+  PENDING
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
 model AIAnalysis {
-  id               String    @id @default(cuid())
-  emailId          String    @unique
-  category         String?
-  importance       String?
-  urgency          String?
-  isActionable     Boolean   @default(false)
-  responseRequired Boolean   @default(false)
-  summary          String?   @db.Text
-  senderContext    String?   @db.Text
-  deadline         DateTime?
-  eventTitle       String?
-  eventStart       DateTime?
-  eventEnd         DateTime?
-  actionItems      Json?
-  analyzedAt       DateTime  @default(now())
-  createdAt        DateTime  @default(now())
-  updatedAt        DateTime  @updatedAt
+  id                 String         @id @default(cuid())
+  emailId            String         @unique
+  userId             String
+  status             AnalysisStatus @default(PENDING)
+  retryCount         Int            @default(0)
+  lastError          String?        @db.Text
+  type               String?
+  category           String?
+  importance         String?
+  urgency            String?
+  isActionable       Boolean        @default(false)
+  responseRequired   Boolean        @default(false)
+  shortSummary       String?        @db.Text
+  fullSummary        String?        @db.Text
+  summary            String?        @db.Text
+  reasonForAttention String?        @db.Text
+  actionRequired     String?        @db.Text
+  senderContext      String?        @db.Text
+  deadline           DateTime?
+  deadlineText       String?
+  deadlineConfidence String?
+  eventTitle         String?
+  eventStart         DateTime?
+  eventEnd           DateTime?
+  eventLocation      String?
+  eventIsAllDay      Boolean        @default(false)
+  actionItems        Json?
+  modelProvider      String?
+  modelVersion       String?
+  promptVersion      String?
+  promptTokens       Int?
+  completionTokens   Int?
+  costUsd            Decimal?       @db.Decimal(10, 6)
+  analyzedAt         DateTime?
+  createdAt          DateTime       @default(now())
+  updatedAt          DateTime       @updatedAt
 
   email Email @relation(fields: [emailId], references: [id], onDelete: Cascade)
+  user  User  @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId, status])
+  @@index([status])
 }
 
 enum TaskStatus {

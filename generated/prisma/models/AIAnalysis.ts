@@ -20,24 +20,59 @@ export type AIAnalysisModel = runtime.Types.Result.DefaultSelection<Prisma.$AIAn
 
 export type AggregateAIAnalysis = {
   _count: AIAnalysisCountAggregateOutputType | null
+  _avg: AIAnalysisAvgAggregateOutputType | null
+  _sum: AIAnalysisSumAggregateOutputType | null
   _min: AIAnalysisMinAggregateOutputType | null
   _max: AIAnalysisMaxAggregateOutputType | null
+}
+
+export type AIAnalysisAvgAggregateOutputType = {
+  retryCount: number | null
+  promptTokens: number | null
+  completionTokens: number | null
+  costUsd: runtime.Decimal | null
+}
+
+export type AIAnalysisSumAggregateOutputType = {
+  retryCount: number | null
+  promptTokens: number | null
+  completionTokens: number | null
+  costUsd: runtime.Decimal | null
 }
 
 export type AIAnalysisMinAggregateOutputType = {
   id: string | null
   emailId: string | null
+  userId: string | null
+  status: $Enums.AnalysisStatus | null
+  retryCount: number | null
+  lastError: string | null
+  type: string | null
   category: string | null
   importance: string | null
   urgency: string | null
   isActionable: boolean | null
   responseRequired: boolean | null
+  shortSummary: string | null
+  fullSummary: string | null
   summary: string | null
+  reasonForAttention: string | null
+  actionRequired: string | null
   senderContext: string | null
   deadline: Date | null
+  deadlineText: string | null
+  deadlineConfidence: string | null
   eventTitle: string | null
   eventStart: Date | null
   eventEnd: Date | null
+  eventLocation: string | null
+  eventIsAllDay: boolean | null
+  modelProvider: string | null
+  modelVersion: string | null
+  promptVersion: string | null
+  promptTokens: number | null
+  completionTokens: number | null
+  costUsd: runtime.Decimal | null
   analyzedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -46,17 +81,36 @@ export type AIAnalysisMinAggregateOutputType = {
 export type AIAnalysisMaxAggregateOutputType = {
   id: string | null
   emailId: string | null
+  userId: string | null
+  status: $Enums.AnalysisStatus | null
+  retryCount: number | null
+  lastError: string | null
+  type: string | null
   category: string | null
   importance: string | null
   urgency: string | null
   isActionable: boolean | null
   responseRequired: boolean | null
+  shortSummary: string | null
+  fullSummary: string | null
   summary: string | null
+  reasonForAttention: string | null
+  actionRequired: string | null
   senderContext: string | null
   deadline: Date | null
+  deadlineText: string | null
+  deadlineConfidence: string | null
   eventTitle: string | null
   eventStart: Date | null
   eventEnd: Date | null
+  eventLocation: string | null
+  eventIsAllDay: boolean | null
+  modelProvider: string | null
+  modelVersion: string | null
+  promptVersion: string | null
+  promptTokens: number | null
+  completionTokens: number | null
+  costUsd: runtime.Decimal | null
   analyzedAt: Date | null
   createdAt: Date | null
   updatedAt: Date | null
@@ -65,18 +119,37 @@ export type AIAnalysisMaxAggregateOutputType = {
 export type AIAnalysisCountAggregateOutputType = {
   id: number
   emailId: number
+  userId: number
+  status: number
+  retryCount: number
+  lastError: number
+  type: number
   category: number
   importance: number
   urgency: number
   isActionable: number
   responseRequired: number
+  shortSummary: number
+  fullSummary: number
   summary: number
+  reasonForAttention: number
+  actionRequired: number
   senderContext: number
   deadline: number
+  deadlineText: number
+  deadlineConfidence: number
   eventTitle: number
   eventStart: number
   eventEnd: number
+  eventLocation: number
+  eventIsAllDay: number
   actionItems: number
+  modelProvider: number
+  modelVersion: number
+  promptVersion: number
+  promptTokens: number
+  completionTokens: number
+  costUsd: number
   analyzedAt: number
   createdAt: number
   updatedAt: number
@@ -84,20 +157,53 @@ export type AIAnalysisCountAggregateOutputType = {
 }
 
 
+export type AIAnalysisAvgAggregateInputType = {
+  retryCount?: true
+  promptTokens?: true
+  completionTokens?: true
+  costUsd?: true
+}
+
+export type AIAnalysisSumAggregateInputType = {
+  retryCount?: true
+  promptTokens?: true
+  completionTokens?: true
+  costUsd?: true
+}
+
 export type AIAnalysisMinAggregateInputType = {
   id?: true
   emailId?: true
+  userId?: true
+  status?: true
+  retryCount?: true
+  lastError?: true
+  type?: true
   category?: true
   importance?: true
   urgency?: true
   isActionable?: true
   responseRequired?: true
+  shortSummary?: true
+  fullSummary?: true
   summary?: true
+  reasonForAttention?: true
+  actionRequired?: true
   senderContext?: true
   deadline?: true
+  deadlineText?: true
+  deadlineConfidence?: true
   eventTitle?: true
   eventStart?: true
   eventEnd?: true
+  eventLocation?: true
+  eventIsAllDay?: true
+  modelProvider?: true
+  modelVersion?: true
+  promptVersion?: true
+  promptTokens?: true
+  completionTokens?: true
+  costUsd?: true
   analyzedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -106,17 +212,36 @@ export type AIAnalysisMinAggregateInputType = {
 export type AIAnalysisMaxAggregateInputType = {
   id?: true
   emailId?: true
+  userId?: true
+  status?: true
+  retryCount?: true
+  lastError?: true
+  type?: true
   category?: true
   importance?: true
   urgency?: true
   isActionable?: true
   responseRequired?: true
+  shortSummary?: true
+  fullSummary?: true
   summary?: true
+  reasonForAttention?: true
+  actionRequired?: true
   senderContext?: true
   deadline?: true
+  deadlineText?: true
+  deadlineConfidence?: true
   eventTitle?: true
   eventStart?: true
   eventEnd?: true
+  eventLocation?: true
+  eventIsAllDay?: true
+  modelProvider?: true
+  modelVersion?: true
+  promptVersion?: true
+  promptTokens?: true
+  completionTokens?: true
+  costUsd?: true
   analyzedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -125,18 +250,37 @@ export type AIAnalysisMaxAggregateInputType = {
 export type AIAnalysisCountAggregateInputType = {
   id?: true
   emailId?: true
+  userId?: true
+  status?: true
+  retryCount?: true
+  lastError?: true
+  type?: true
   category?: true
   importance?: true
   urgency?: true
   isActionable?: true
   responseRequired?: true
+  shortSummary?: true
+  fullSummary?: true
   summary?: true
+  reasonForAttention?: true
+  actionRequired?: true
   senderContext?: true
   deadline?: true
+  deadlineText?: true
+  deadlineConfidence?: true
   eventTitle?: true
   eventStart?: true
   eventEnd?: true
+  eventLocation?: true
+  eventIsAllDay?: true
   actionItems?: true
+  modelProvider?: true
+  modelVersion?: true
+  promptVersion?: true
+  promptTokens?: true
+  completionTokens?: true
+  costUsd?: true
   analyzedAt?: true
   createdAt?: true
   updatedAt?: true
@@ -181,6 +325,18 @@ export type AIAnalysisAggregateArgs<ExtArgs extends runtime.Types.Extensions.Int
   /**
    * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
    * 
+   * Select which fields to average
+  **/
+  _avg?: AIAnalysisAvgAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
+   * Select which fields to sum
+  **/
+  _sum?: AIAnalysisSumAggregateInputType
+  /**
+   * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+   * 
    * Select which fields to find the minimum value
   **/
   _min?: AIAnalysisMinAggregateInputType
@@ -211,6 +367,8 @@ export type AIAnalysisGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
   take?: number
   skip?: number
   _count?: AIAnalysisCountAggregateInputType | true
+  _avg?: AIAnalysisAvgAggregateInputType
+  _sum?: AIAnalysisSumAggregateInputType
   _min?: AIAnalysisMinAggregateInputType
   _max?: AIAnalysisMaxAggregateInputType
 }
@@ -218,22 +376,43 @@ export type AIAnalysisGroupByArgs<ExtArgs extends runtime.Types.Extensions.Inter
 export type AIAnalysisGroupByOutputType = {
   id: string
   emailId: string
+  userId: string
+  status: $Enums.AnalysisStatus
+  retryCount: number
+  lastError: string | null
+  type: string | null
   category: string | null
   importance: string | null
   urgency: string | null
   isActionable: boolean
   responseRequired: boolean
+  shortSummary: string | null
+  fullSummary: string | null
   summary: string | null
+  reasonForAttention: string | null
+  actionRequired: string | null
   senderContext: string | null
   deadline: Date | null
+  deadlineText: string | null
+  deadlineConfidence: string | null
   eventTitle: string | null
   eventStart: Date | null
   eventEnd: Date | null
+  eventLocation: string | null
+  eventIsAllDay: boolean
   actionItems: runtime.JsonValue | null
-  analyzedAt: Date
+  modelProvider: string | null
+  modelVersion: string | null
+  promptVersion: string | null
+  promptTokens: number | null
+  completionTokens: number | null
+  costUsd: runtime.Decimal | null
+  analyzedAt: Date | null
   createdAt: Date
   updatedAt: Date
   _count: AIAnalysisCountAggregateOutputType | null
+  _avg: AIAnalysisAvgAggregateOutputType | null
+  _sum: AIAnalysisSumAggregateOutputType | null
   _min: AIAnalysisMinAggregateOutputType | null
   _max: AIAnalysisMaxAggregateOutputType | null
 }
@@ -259,43 +438,83 @@ export type AIAnalysisWhereInput = {
   NOT?: Prisma.AIAnalysisWhereInput | Prisma.AIAnalysisWhereInput[]
   id?: Prisma.StringFilter<"AIAnalysis"> | string
   emailId?: Prisma.StringFilter<"AIAnalysis"> | string
+  userId?: Prisma.StringFilter<"AIAnalysis"> | string
+  status?: Prisma.EnumAnalysisStatusFilter<"AIAnalysis"> | $Enums.AnalysisStatus
+  retryCount?: Prisma.IntFilter<"AIAnalysis"> | number
+  lastError?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  type?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   category?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   importance?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   urgency?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   isActionable?: Prisma.BoolFilter<"AIAnalysis"> | boolean
   responseRequired?: Prisma.BoolFilter<"AIAnalysis"> | boolean
+  shortSummary?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  fullSummary?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   summary?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  reasonForAttention?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  actionRequired?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   senderContext?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   deadline?: Prisma.DateTimeNullableFilter<"AIAnalysis"> | Date | string | null
+  deadlineText?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  deadlineConfidence?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   eventTitle?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   eventStart?: Prisma.DateTimeNullableFilter<"AIAnalysis"> | Date | string | null
   eventEnd?: Prisma.DateTimeNullableFilter<"AIAnalysis"> | Date | string | null
+  eventLocation?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  eventIsAllDay?: Prisma.BoolFilter<"AIAnalysis"> | boolean
   actionItems?: Prisma.JsonNullableFilter<"AIAnalysis">
-  analyzedAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
+  modelProvider?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  modelVersion?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  promptVersion?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  promptTokens?: Prisma.IntNullableFilter<"AIAnalysis"> | number | null
+  completionTokens?: Prisma.IntNullableFilter<"AIAnalysis"> | number | null
+  costUsd?: Prisma.DecimalNullableFilter<"AIAnalysis"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Prisma.DateTimeNullableFilter<"AIAnalysis"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
   email?: Prisma.XOR<Prisma.EmailScalarRelationFilter, Prisma.EmailWhereInput>
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }
 
 export type AIAnalysisOrderByWithRelationInput = {
   id?: Prisma.SortOrder
   emailId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  retryCount?: Prisma.SortOrder
+  lastError?: Prisma.SortOrderInput | Prisma.SortOrder
+  type?: Prisma.SortOrderInput | Prisma.SortOrder
   category?: Prisma.SortOrderInput | Prisma.SortOrder
   importance?: Prisma.SortOrderInput | Prisma.SortOrder
   urgency?: Prisma.SortOrderInput | Prisma.SortOrder
   isActionable?: Prisma.SortOrder
   responseRequired?: Prisma.SortOrder
+  shortSummary?: Prisma.SortOrderInput | Prisma.SortOrder
+  fullSummary?: Prisma.SortOrderInput | Prisma.SortOrder
   summary?: Prisma.SortOrderInput | Prisma.SortOrder
+  reasonForAttention?: Prisma.SortOrderInput | Prisma.SortOrder
+  actionRequired?: Prisma.SortOrderInput | Prisma.SortOrder
   senderContext?: Prisma.SortOrderInput | Prisma.SortOrder
   deadline?: Prisma.SortOrderInput | Prisma.SortOrder
+  deadlineText?: Prisma.SortOrderInput | Prisma.SortOrder
+  deadlineConfidence?: Prisma.SortOrderInput | Prisma.SortOrder
   eventTitle?: Prisma.SortOrderInput | Prisma.SortOrder
   eventStart?: Prisma.SortOrderInput | Prisma.SortOrder
   eventEnd?: Prisma.SortOrderInput | Prisma.SortOrder
+  eventLocation?: Prisma.SortOrderInput | Prisma.SortOrder
+  eventIsAllDay?: Prisma.SortOrder
   actionItems?: Prisma.SortOrderInput | Prisma.SortOrder
-  analyzedAt?: Prisma.SortOrder
+  modelProvider?: Prisma.SortOrderInput | Prisma.SortOrder
+  modelVersion?: Prisma.SortOrderInput | Prisma.SortOrder
+  promptVersion?: Prisma.SortOrderInput | Prisma.SortOrder
+  promptTokens?: Prisma.SortOrderInput | Prisma.SortOrder
+  completionTokens?: Prisma.SortOrderInput | Prisma.SortOrder
+  costUsd?: Prisma.SortOrderInput | Prisma.SortOrder
+  analyzedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   email?: Prisma.EmailOrderByWithRelationInput
+  user?: Prisma.UserOrderByWithRelationInput
 }
 
 export type AIAnalysisWhereUniqueInput = Prisma.AtLeast<{
@@ -304,45 +523,86 @@ export type AIAnalysisWhereUniqueInput = Prisma.AtLeast<{
   AND?: Prisma.AIAnalysisWhereInput | Prisma.AIAnalysisWhereInput[]
   OR?: Prisma.AIAnalysisWhereInput[]
   NOT?: Prisma.AIAnalysisWhereInput | Prisma.AIAnalysisWhereInput[]
+  userId?: Prisma.StringFilter<"AIAnalysis"> | string
+  status?: Prisma.EnumAnalysisStatusFilter<"AIAnalysis"> | $Enums.AnalysisStatus
+  retryCount?: Prisma.IntFilter<"AIAnalysis"> | number
+  lastError?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  type?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   category?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   importance?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   urgency?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   isActionable?: Prisma.BoolFilter<"AIAnalysis"> | boolean
   responseRequired?: Prisma.BoolFilter<"AIAnalysis"> | boolean
+  shortSummary?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  fullSummary?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   summary?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  reasonForAttention?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  actionRequired?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   senderContext?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   deadline?: Prisma.DateTimeNullableFilter<"AIAnalysis"> | Date | string | null
+  deadlineText?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  deadlineConfidence?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   eventTitle?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
   eventStart?: Prisma.DateTimeNullableFilter<"AIAnalysis"> | Date | string | null
   eventEnd?: Prisma.DateTimeNullableFilter<"AIAnalysis"> | Date | string | null
+  eventLocation?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  eventIsAllDay?: Prisma.BoolFilter<"AIAnalysis"> | boolean
   actionItems?: Prisma.JsonNullableFilter<"AIAnalysis">
-  analyzedAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
+  modelProvider?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  modelVersion?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  promptVersion?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  promptTokens?: Prisma.IntNullableFilter<"AIAnalysis"> | number | null
+  completionTokens?: Prisma.IntNullableFilter<"AIAnalysis"> | number | null
+  costUsd?: Prisma.DecimalNullableFilter<"AIAnalysis"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Prisma.DateTimeNullableFilter<"AIAnalysis"> | Date | string | null
   createdAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
   updatedAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
   email?: Prisma.XOR<Prisma.EmailScalarRelationFilter, Prisma.EmailWhereInput>
+  user?: Prisma.XOR<Prisma.UserScalarRelationFilter, Prisma.UserWhereInput>
 }, "id" | "emailId">
 
 export type AIAnalysisOrderByWithAggregationInput = {
   id?: Prisma.SortOrder
   emailId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  retryCount?: Prisma.SortOrder
+  lastError?: Prisma.SortOrderInput | Prisma.SortOrder
+  type?: Prisma.SortOrderInput | Prisma.SortOrder
   category?: Prisma.SortOrderInput | Prisma.SortOrder
   importance?: Prisma.SortOrderInput | Prisma.SortOrder
   urgency?: Prisma.SortOrderInput | Prisma.SortOrder
   isActionable?: Prisma.SortOrder
   responseRequired?: Prisma.SortOrder
+  shortSummary?: Prisma.SortOrderInput | Prisma.SortOrder
+  fullSummary?: Prisma.SortOrderInput | Prisma.SortOrder
   summary?: Prisma.SortOrderInput | Prisma.SortOrder
+  reasonForAttention?: Prisma.SortOrderInput | Prisma.SortOrder
+  actionRequired?: Prisma.SortOrderInput | Prisma.SortOrder
   senderContext?: Prisma.SortOrderInput | Prisma.SortOrder
   deadline?: Prisma.SortOrderInput | Prisma.SortOrder
+  deadlineText?: Prisma.SortOrderInput | Prisma.SortOrder
+  deadlineConfidence?: Prisma.SortOrderInput | Prisma.SortOrder
   eventTitle?: Prisma.SortOrderInput | Prisma.SortOrder
   eventStart?: Prisma.SortOrderInput | Prisma.SortOrder
   eventEnd?: Prisma.SortOrderInput | Prisma.SortOrder
+  eventLocation?: Prisma.SortOrderInput | Prisma.SortOrder
+  eventIsAllDay?: Prisma.SortOrder
   actionItems?: Prisma.SortOrderInput | Prisma.SortOrder
-  analyzedAt?: Prisma.SortOrder
+  modelProvider?: Prisma.SortOrderInput | Prisma.SortOrder
+  modelVersion?: Prisma.SortOrderInput | Prisma.SortOrder
+  promptVersion?: Prisma.SortOrderInput | Prisma.SortOrder
+  promptTokens?: Prisma.SortOrderInput | Prisma.SortOrder
+  completionTokens?: Prisma.SortOrderInput | Prisma.SortOrder
+  costUsd?: Prisma.SortOrderInput | Prisma.SortOrder
+  analyzedAt?: Prisma.SortOrderInput | Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
   _count?: Prisma.AIAnalysisCountOrderByAggregateInput
+  _avg?: Prisma.AIAnalysisAvgOrderByAggregateInput
   _max?: Prisma.AIAnalysisMaxOrderByAggregateInput
   _min?: Prisma.AIAnalysisMinOrderByAggregateInput
+  _sum?: Prisma.AIAnalysisSumOrderByAggregateInput
 }
 
 export type AIAnalysisScalarWhereWithAggregatesInput = {
@@ -351,99 +611,194 @@ export type AIAnalysisScalarWhereWithAggregatesInput = {
   NOT?: Prisma.AIAnalysisScalarWhereWithAggregatesInput | Prisma.AIAnalysisScalarWhereWithAggregatesInput[]
   id?: Prisma.StringWithAggregatesFilter<"AIAnalysis"> | string
   emailId?: Prisma.StringWithAggregatesFilter<"AIAnalysis"> | string
+  userId?: Prisma.StringWithAggregatesFilter<"AIAnalysis"> | string
+  status?: Prisma.EnumAnalysisStatusWithAggregatesFilter<"AIAnalysis"> | $Enums.AnalysisStatus
+  retryCount?: Prisma.IntWithAggregatesFilter<"AIAnalysis"> | number
+  lastError?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
+  type?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
   category?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
   importance?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
   urgency?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
   isActionable?: Prisma.BoolWithAggregatesFilter<"AIAnalysis"> | boolean
   responseRequired?: Prisma.BoolWithAggregatesFilter<"AIAnalysis"> | boolean
+  shortSummary?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
+  fullSummary?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
   summary?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
+  reasonForAttention?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
+  actionRequired?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
   senderContext?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
   deadline?: Prisma.DateTimeNullableWithAggregatesFilter<"AIAnalysis"> | Date | string | null
+  deadlineText?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
+  deadlineConfidence?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
   eventTitle?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
   eventStart?: Prisma.DateTimeNullableWithAggregatesFilter<"AIAnalysis"> | Date | string | null
   eventEnd?: Prisma.DateTimeNullableWithAggregatesFilter<"AIAnalysis"> | Date | string | null
+  eventLocation?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
+  eventIsAllDay?: Prisma.BoolWithAggregatesFilter<"AIAnalysis"> | boolean
   actionItems?: Prisma.JsonNullableWithAggregatesFilter<"AIAnalysis">
-  analyzedAt?: Prisma.DateTimeWithAggregatesFilter<"AIAnalysis"> | Date | string
+  modelProvider?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
+  modelVersion?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
+  promptVersion?: Prisma.StringNullableWithAggregatesFilter<"AIAnalysis"> | string | null
+  promptTokens?: Prisma.IntNullableWithAggregatesFilter<"AIAnalysis"> | number | null
+  completionTokens?: Prisma.IntNullableWithAggregatesFilter<"AIAnalysis"> | number | null
+  costUsd?: Prisma.DecimalNullableWithAggregatesFilter<"AIAnalysis"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Prisma.DateTimeNullableWithAggregatesFilter<"AIAnalysis"> | Date | string | null
   createdAt?: Prisma.DateTimeWithAggregatesFilter<"AIAnalysis"> | Date | string
   updatedAt?: Prisma.DateTimeWithAggregatesFilter<"AIAnalysis"> | Date | string
 }
 
 export type AIAnalysisCreateInput = {
   id?: string
+  status?: $Enums.AnalysisStatus
+  retryCount?: number
+  lastError?: string | null
+  type?: string | null
   category?: string | null
   importance?: string | null
   urgency?: string | null
   isActionable?: boolean
   responseRequired?: boolean
+  shortSummary?: string | null
+  fullSummary?: string | null
   summary?: string | null
+  reasonForAttention?: string | null
+  actionRequired?: string | null
   senderContext?: string | null
   deadline?: Date | string | null
+  deadlineText?: string | null
+  deadlineConfidence?: string | null
   eventTitle?: string | null
   eventStart?: Date | string | null
   eventEnd?: Date | string | null
+  eventLocation?: string | null
+  eventIsAllDay?: boolean
   actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  analyzedAt?: Date | string
+  modelProvider?: string | null
+  modelVersion?: string | null
+  promptVersion?: string | null
+  promptTokens?: number | null
+  completionTokens?: number | null
+  costUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
   email: Prisma.EmailCreateNestedOneWithoutAnalysisInput
+  user: Prisma.UserCreateNestedOneWithoutAiAnalysesInput
 }
 
 export type AIAnalysisUncheckedCreateInput = {
   id?: string
   emailId: string
+  userId: string
+  status?: $Enums.AnalysisStatus
+  retryCount?: number
+  lastError?: string | null
+  type?: string | null
   category?: string | null
   importance?: string | null
   urgency?: string | null
   isActionable?: boolean
   responseRequired?: boolean
+  shortSummary?: string | null
+  fullSummary?: string | null
   summary?: string | null
+  reasonForAttention?: string | null
+  actionRequired?: string | null
   senderContext?: string | null
   deadline?: Date | string | null
+  deadlineText?: string | null
+  deadlineConfidence?: string | null
   eventTitle?: string | null
   eventStart?: Date | string | null
   eventEnd?: Date | string | null
+  eventLocation?: string | null
+  eventIsAllDay?: boolean
   actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  analyzedAt?: Date | string
+  modelProvider?: string | null
+  modelVersion?: string | null
+  promptVersion?: string | null
+  promptTokens?: number | null
+  completionTokens?: number | null
+  costUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type AIAnalysisUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAnalysisStatusFieldUpdateOperationsInput | $Enums.AnalysisStatus
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   urgency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActionable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   responseRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shortSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonForAttention?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actionRequired?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deadlineText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadlineConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eventEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eventLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventIsAllDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  analyzedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  modelProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  completionTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   email?: Prisma.EmailUpdateOneRequiredWithoutAnalysisNestedInput
+  user?: Prisma.UserUpdateOneRequiredWithoutAiAnalysesNestedInput
 }
 
 export type AIAnalysisUncheckedUpdateInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   emailId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAnalysisStatusFieldUpdateOperationsInput | $Enums.AnalysisStatus
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   urgency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActionable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   responseRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shortSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonForAttention?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actionRequired?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deadlineText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadlineConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eventEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eventLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventIsAllDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  analyzedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  modelProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  completionTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -451,38 +806,75 @@ export type AIAnalysisUncheckedUpdateInput = {
 export type AIAnalysisCreateManyInput = {
   id?: string
   emailId: string
+  userId: string
+  status?: $Enums.AnalysisStatus
+  retryCount?: number
+  lastError?: string | null
+  type?: string | null
   category?: string | null
   importance?: string | null
   urgency?: string | null
   isActionable?: boolean
   responseRequired?: boolean
+  shortSummary?: string | null
+  fullSummary?: string | null
   summary?: string | null
+  reasonForAttention?: string | null
+  actionRequired?: string | null
   senderContext?: string | null
   deadline?: Date | string | null
+  deadlineText?: string | null
+  deadlineConfidence?: string | null
   eventTitle?: string | null
   eventStart?: Date | string | null
   eventEnd?: Date | string | null
+  eventLocation?: string | null
+  eventIsAllDay?: boolean
   actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  analyzedAt?: Date | string
+  modelProvider?: string | null
+  modelVersion?: string | null
+  promptVersion?: string | null
+  promptTokens?: number | null
+  completionTokens?: number | null
+  costUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
 export type AIAnalysisUpdateManyMutationInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAnalysisStatusFieldUpdateOperationsInput | $Enums.AnalysisStatus
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   urgency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActionable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   responseRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shortSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonForAttention?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actionRequired?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deadlineText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadlineConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eventEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eventLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventIsAllDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  analyzedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  modelProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  completionTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -490,21 +882,50 @@ export type AIAnalysisUpdateManyMutationInput = {
 export type AIAnalysisUncheckedUpdateManyInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
   emailId?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAnalysisStatusFieldUpdateOperationsInput | $Enums.AnalysisStatus
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   urgency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActionable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   responseRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shortSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonForAttention?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actionRequired?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deadlineText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadlineConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eventEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eventLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventIsAllDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  analyzedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  modelProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  completionTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AIAnalysisListRelationFilter = {
+  every?: Prisma.AIAnalysisWhereInput
+  some?: Prisma.AIAnalysisWhereInput
+  none?: Prisma.AIAnalysisWhereInput
+}
+
+export type AIAnalysisOrderByRelationAggregateInput = {
+  _count?: Prisma.SortOrder
 }
 
 export type AIAnalysisNullableScalarRelationFilter = {
@@ -515,37 +936,82 @@ export type AIAnalysisNullableScalarRelationFilter = {
 export type AIAnalysisCountOrderByAggregateInput = {
   id?: Prisma.SortOrder
   emailId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  retryCount?: Prisma.SortOrder
+  lastError?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   category?: Prisma.SortOrder
   importance?: Prisma.SortOrder
   urgency?: Prisma.SortOrder
   isActionable?: Prisma.SortOrder
   responseRequired?: Prisma.SortOrder
+  shortSummary?: Prisma.SortOrder
+  fullSummary?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  reasonForAttention?: Prisma.SortOrder
+  actionRequired?: Prisma.SortOrder
   senderContext?: Prisma.SortOrder
   deadline?: Prisma.SortOrder
+  deadlineText?: Prisma.SortOrder
+  deadlineConfidence?: Prisma.SortOrder
   eventTitle?: Prisma.SortOrder
   eventStart?: Prisma.SortOrder
   eventEnd?: Prisma.SortOrder
+  eventLocation?: Prisma.SortOrder
+  eventIsAllDay?: Prisma.SortOrder
   actionItems?: Prisma.SortOrder
+  modelProvider?: Prisma.SortOrder
+  modelVersion?: Prisma.SortOrder
+  promptVersion?: Prisma.SortOrder
+  promptTokens?: Prisma.SortOrder
+  completionTokens?: Prisma.SortOrder
+  costUsd?: Prisma.SortOrder
   analyzedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
 }
 
+export type AIAnalysisAvgOrderByAggregateInput = {
+  retryCount?: Prisma.SortOrder
+  promptTokens?: Prisma.SortOrder
+  completionTokens?: Prisma.SortOrder
+  costUsd?: Prisma.SortOrder
+}
+
 export type AIAnalysisMaxOrderByAggregateInput = {
   id?: Prisma.SortOrder
   emailId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  retryCount?: Prisma.SortOrder
+  lastError?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   category?: Prisma.SortOrder
   importance?: Prisma.SortOrder
   urgency?: Prisma.SortOrder
   isActionable?: Prisma.SortOrder
   responseRequired?: Prisma.SortOrder
+  shortSummary?: Prisma.SortOrder
+  fullSummary?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  reasonForAttention?: Prisma.SortOrder
+  actionRequired?: Prisma.SortOrder
   senderContext?: Prisma.SortOrder
   deadline?: Prisma.SortOrder
+  deadlineText?: Prisma.SortOrder
+  deadlineConfidence?: Prisma.SortOrder
   eventTitle?: Prisma.SortOrder
   eventStart?: Prisma.SortOrder
   eventEnd?: Prisma.SortOrder
+  eventLocation?: Prisma.SortOrder
+  eventIsAllDay?: Prisma.SortOrder
+  modelProvider?: Prisma.SortOrder
+  modelVersion?: Prisma.SortOrder
+  promptVersion?: Prisma.SortOrder
+  promptTokens?: Prisma.SortOrder
+  completionTokens?: Prisma.SortOrder
+  costUsd?: Prisma.SortOrder
   analyzedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
@@ -554,20 +1020,88 @@ export type AIAnalysisMaxOrderByAggregateInput = {
 export type AIAnalysisMinOrderByAggregateInput = {
   id?: Prisma.SortOrder
   emailId?: Prisma.SortOrder
+  userId?: Prisma.SortOrder
+  status?: Prisma.SortOrder
+  retryCount?: Prisma.SortOrder
+  lastError?: Prisma.SortOrder
+  type?: Prisma.SortOrder
   category?: Prisma.SortOrder
   importance?: Prisma.SortOrder
   urgency?: Prisma.SortOrder
   isActionable?: Prisma.SortOrder
   responseRequired?: Prisma.SortOrder
+  shortSummary?: Prisma.SortOrder
+  fullSummary?: Prisma.SortOrder
   summary?: Prisma.SortOrder
+  reasonForAttention?: Prisma.SortOrder
+  actionRequired?: Prisma.SortOrder
   senderContext?: Prisma.SortOrder
   deadline?: Prisma.SortOrder
+  deadlineText?: Prisma.SortOrder
+  deadlineConfidence?: Prisma.SortOrder
   eventTitle?: Prisma.SortOrder
   eventStart?: Prisma.SortOrder
   eventEnd?: Prisma.SortOrder
+  eventLocation?: Prisma.SortOrder
+  eventIsAllDay?: Prisma.SortOrder
+  modelProvider?: Prisma.SortOrder
+  modelVersion?: Prisma.SortOrder
+  promptVersion?: Prisma.SortOrder
+  promptTokens?: Prisma.SortOrder
+  completionTokens?: Prisma.SortOrder
+  costUsd?: Prisma.SortOrder
   analyzedAt?: Prisma.SortOrder
   createdAt?: Prisma.SortOrder
   updatedAt?: Prisma.SortOrder
+}
+
+export type AIAnalysisSumOrderByAggregateInput = {
+  retryCount?: Prisma.SortOrder
+  promptTokens?: Prisma.SortOrder
+  completionTokens?: Prisma.SortOrder
+  costUsd?: Prisma.SortOrder
+}
+
+export type AIAnalysisCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutUserInput, Prisma.AIAnalysisUncheckedCreateWithoutUserInput> | Prisma.AIAnalysisCreateWithoutUserInput[] | Prisma.AIAnalysisUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutUserInput | Prisma.AIAnalysisCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.AIAnalysisCreateManyUserInputEnvelope
+  connect?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
+}
+
+export type AIAnalysisUncheckedCreateNestedManyWithoutUserInput = {
+  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutUserInput, Prisma.AIAnalysisUncheckedCreateWithoutUserInput> | Prisma.AIAnalysisCreateWithoutUserInput[] | Prisma.AIAnalysisUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutUserInput | Prisma.AIAnalysisCreateOrConnectWithoutUserInput[]
+  createMany?: Prisma.AIAnalysisCreateManyUserInputEnvelope
+  connect?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
+}
+
+export type AIAnalysisUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutUserInput, Prisma.AIAnalysisUncheckedCreateWithoutUserInput> | Prisma.AIAnalysisCreateWithoutUserInput[] | Prisma.AIAnalysisUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutUserInput | Prisma.AIAnalysisCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.AIAnalysisUpsertWithWhereUniqueWithoutUserInput | Prisma.AIAnalysisUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.AIAnalysisCreateManyUserInputEnvelope
+  set?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
+  disconnect?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
+  delete?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
+  connect?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
+  update?: Prisma.AIAnalysisUpdateWithWhereUniqueWithoutUserInput | Prisma.AIAnalysisUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.AIAnalysisUpdateManyWithWhereWithoutUserInput | Prisma.AIAnalysisUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.AIAnalysisScalarWhereInput | Prisma.AIAnalysisScalarWhereInput[]
+}
+
+export type AIAnalysisUncheckedUpdateManyWithoutUserNestedInput = {
+  create?: Prisma.XOR<Prisma.AIAnalysisCreateWithoutUserInput, Prisma.AIAnalysisUncheckedCreateWithoutUserInput> | Prisma.AIAnalysisCreateWithoutUserInput[] | Prisma.AIAnalysisUncheckedCreateWithoutUserInput[]
+  connectOrCreate?: Prisma.AIAnalysisCreateOrConnectWithoutUserInput | Prisma.AIAnalysisCreateOrConnectWithoutUserInput[]
+  upsert?: Prisma.AIAnalysisUpsertWithWhereUniqueWithoutUserInput | Prisma.AIAnalysisUpsertWithWhereUniqueWithoutUserInput[]
+  createMany?: Prisma.AIAnalysisCreateManyUserInputEnvelope
+  set?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
+  disconnect?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
+  delete?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
+  connect?: Prisma.AIAnalysisWhereUniqueInput | Prisma.AIAnalysisWhereUniqueInput[]
+  update?: Prisma.AIAnalysisUpdateWithWhereUniqueWithoutUserInput | Prisma.AIAnalysisUpdateWithWhereUniqueWithoutUserInput[]
+  updateMany?: Prisma.AIAnalysisUpdateManyWithWhereWithoutUserInput | Prisma.AIAnalysisUpdateManyWithWhereWithoutUserInput[]
+  deleteMany?: Prisma.AIAnalysisScalarWhereInput | Prisma.AIAnalysisScalarWhereInput[]
 }
 
 export type AIAnalysisCreateNestedOneWithoutEmailInput = {
@@ -602,44 +1136,246 @@ export type AIAnalysisUncheckedUpdateOneWithoutEmailNestedInput = {
   update?: Prisma.XOR<Prisma.XOR<Prisma.AIAnalysisUpdateToOneWithWhereWithoutEmailInput, Prisma.AIAnalysisUpdateWithoutEmailInput>, Prisma.AIAnalysisUncheckedUpdateWithoutEmailInput>
 }
 
+export type EnumAnalysisStatusFieldUpdateOperationsInput = {
+  set?: $Enums.AnalysisStatus
+}
+
+export type IntFieldUpdateOperationsInput = {
+  set?: number
+  increment?: number
+  decrement?: number
+  multiply?: number
+  divide?: number
+}
+
 export type BoolFieldUpdateOperationsInput = {
   set?: boolean
 }
 
-export type AIAnalysisCreateWithoutEmailInput = {
+export type NullableDecimalFieldUpdateOperationsInput = {
+  set?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  increment?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  decrement?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  multiply?: runtime.Decimal | runtime.DecimalJsLike | number | string
+  divide?: runtime.Decimal | runtime.DecimalJsLike | number | string
+}
+
+export type AIAnalysisCreateWithoutUserInput = {
   id?: string
+  status?: $Enums.AnalysisStatus
+  retryCount?: number
+  lastError?: string | null
+  type?: string | null
   category?: string | null
   importance?: string | null
   urgency?: string | null
   isActionable?: boolean
   responseRequired?: boolean
+  shortSummary?: string | null
+  fullSummary?: string | null
   summary?: string | null
+  reasonForAttention?: string | null
+  actionRequired?: string | null
   senderContext?: string | null
   deadline?: Date | string | null
+  deadlineText?: string | null
+  deadlineConfidence?: string | null
   eventTitle?: string | null
   eventStart?: Date | string | null
   eventEnd?: Date | string | null
+  eventLocation?: string | null
+  eventIsAllDay?: boolean
   actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  analyzedAt?: Date | string
+  modelProvider?: string | null
+  modelVersion?: string | null
+  promptVersion?: string | null
+  promptTokens?: number | null
+  completionTokens?: number | null
+  costUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  email: Prisma.EmailCreateNestedOneWithoutAnalysisInput
+}
+
+export type AIAnalysisUncheckedCreateWithoutUserInput = {
+  id?: string
+  emailId: string
+  status?: $Enums.AnalysisStatus
+  retryCount?: number
+  lastError?: string | null
+  type?: string | null
+  category?: string | null
+  importance?: string | null
+  urgency?: string | null
+  isActionable?: boolean
+  responseRequired?: boolean
+  shortSummary?: string | null
+  fullSummary?: string | null
+  summary?: string | null
+  reasonForAttention?: string | null
+  actionRequired?: string | null
+  senderContext?: string | null
+  deadline?: Date | string | null
+  deadlineText?: string | null
+  deadlineConfidence?: string | null
+  eventTitle?: string | null
+  eventStart?: Date | string | null
+  eventEnd?: Date | string | null
+  eventLocation?: string | null
+  eventIsAllDay?: boolean
+  actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  modelProvider?: string | null
+  modelVersion?: string | null
+  promptVersion?: string | null
+  promptTokens?: number | null
+  completionTokens?: number | null
+  costUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
 
-export type AIAnalysisUncheckedCreateWithoutEmailInput = {
+export type AIAnalysisCreateOrConnectWithoutUserInput = {
+  where: Prisma.AIAnalysisWhereUniqueInput
+  create: Prisma.XOR<Prisma.AIAnalysisCreateWithoutUserInput, Prisma.AIAnalysisUncheckedCreateWithoutUserInput>
+}
+
+export type AIAnalysisCreateManyUserInputEnvelope = {
+  data: Prisma.AIAnalysisCreateManyUserInput | Prisma.AIAnalysisCreateManyUserInput[]
+  skipDuplicates?: boolean
+}
+
+export type AIAnalysisUpsertWithWhereUniqueWithoutUserInput = {
+  where: Prisma.AIAnalysisWhereUniqueInput
+  update: Prisma.XOR<Prisma.AIAnalysisUpdateWithoutUserInput, Prisma.AIAnalysisUncheckedUpdateWithoutUserInput>
+  create: Prisma.XOR<Prisma.AIAnalysisCreateWithoutUserInput, Prisma.AIAnalysisUncheckedCreateWithoutUserInput>
+}
+
+export type AIAnalysisUpdateWithWhereUniqueWithoutUserInput = {
+  where: Prisma.AIAnalysisWhereUniqueInput
+  data: Prisma.XOR<Prisma.AIAnalysisUpdateWithoutUserInput, Prisma.AIAnalysisUncheckedUpdateWithoutUserInput>
+}
+
+export type AIAnalysisUpdateManyWithWhereWithoutUserInput = {
+  where: Prisma.AIAnalysisScalarWhereInput
+  data: Prisma.XOR<Prisma.AIAnalysisUpdateManyMutationInput, Prisma.AIAnalysisUncheckedUpdateManyWithoutUserInput>
+}
+
+export type AIAnalysisScalarWhereInput = {
+  AND?: Prisma.AIAnalysisScalarWhereInput | Prisma.AIAnalysisScalarWhereInput[]
+  OR?: Prisma.AIAnalysisScalarWhereInput[]
+  NOT?: Prisma.AIAnalysisScalarWhereInput | Prisma.AIAnalysisScalarWhereInput[]
+  id?: Prisma.StringFilter<"AIAnalysis"> | string
+  emailId?: Prisma.StringFilter<"AIAnalysis"> | string
+  userId?: Prisma.StringFilter<"AIAnalysis"> | string
+  status?: Prisma.EnumAnalysisStatusFilter<"AIAnalysis"> | $Enums.AnalysisStatus
+  retryCount?: Prisma.IntFilter<"AIAnalysis"> | number
+  lastError?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  type?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  category?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  importance?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  urgency?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  isActionable?: Prisma.BoolFilter<"AIAnalysis"> | boolean
+  responseRequired?: Prisma.BoolFilter<"AIAnalysis"> | boolean
+  shortSummary?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  fullSummary?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  summary?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  reasonForAttention?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  actionRequired?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  senderContext?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  deadline?: Prisma.DateTimeNullableFilter<"AIAnalysis"> | Date | string | null
+  deadlineText?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  deadlineConfidence?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  eventTitle?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  eventStart?: Prisma.DateTimeNullableFilter<"AIAnalysis"> | Date | string | null
+  eventEnd?: Prisma.DateTimeNullableFilter<"AIAnalysis"> | Date | string | null
+  eventLocation?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  eventIsAllDay?: Prisma.BoolFilter<"AIAnalysis"> | boolean
+  actionItems?: Prisma.JsonNullableFilter<"AIAnalysis">
+  modelProvider?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  modelVersion?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  promptVersion?: Prisma.StringNullableFilter<"AIAnalysis"> | string | null
+  promptTokens?: Prisma.IntNullableFilter<"AIAnalysis"> | number | null
+  completionTokens?: Prisma.IntNullableFilter<"AIAnalysis"> | number | null
+  costUsd?: Prisma.DecimalNullableFilter<"AIAnalysis"> | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Prisma.DateTimeNullableFilter<"AIAnalysis"> | Date | string | null
+  createdAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
+  updatedAt?: Prisma.DateTimeFilter<"AIAnalysis"> | Date | string
+}
+
+export type AIAnalysisCreateWithoutEmailInput = {
   id?: string
+  status?: $Enums.AnalysisStatus
+  retryCount?: number
+  lastError?: string | null
+  type?: string | null
   category?: string | null
   importance?: string | null
   urgency?: string | null
   isActionable?: boolean
   responseRequired?: boolean
+  shortSummary?: string | null
+  fullSummary?: string | null
   summary?: string | null
+  reasonForAttention?: string | null
+  actionRequired?: string | null
   senderContext?: string | null
   deadline?: Date | string | null
+  deadlineText?: string | null
+  deadlineConfidence?: string | null
   eventTitle?: string | null
   eventStart?: Date | string | null
   eventEnd?: Date | string | null
+  eventLocation?: string | null
+  eventIsAllDay?: boolean
   actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  analyzedAt?: Date | string
+  modelProvider?: string | null
+  modelVersion?: string | null
+  promptVersion?: string | null
+  promptTokens?: number | null
+  completionTokens?: number | null
+  costUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+  user: Prisma.UserCreateNestedOneWithoutAiAnalysesInput
+}
+
+export type AIAnalysisUncheckedCreateWithoutEmailInput = {
+  id?: string
+  userId: string
+  status?: $Enums.AnalysisStatus
+  retryCount?: number
+  lastError?: string | null
+  type?: string | null
+  category?: string | null
+  importance?: string | null
+  urgency?: string | null
+  isActionable?: boolean
+  responseRequired?: boolean
+  shortSummary?: string | null
+  fullSummary?: string | null
+  summary?: string | null
+  reasonForAttention?: string | null
+  actionRequired?: string | null
+  senderContext?: string | null
+  deadline?: Date | string | null
+  deadlineText?: string | null
+  deadlineConfidence?: string | null
+  eventTitle?: string | null
+  eventStart?: Date | string | null
+  eventEnd?: Date | string | null
+  eventLocation?: string | null
+  eventIsAllDay?: boolean
+  actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  modelProvider?: string | null
+  modelVersion?: string | null
+  promptVersion?: string | null
+  promptTokens?: number | null
+  completionTokens?: number | null
+  costUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Date | string | null
   createdAt?: Date | string
   updatedAt?: Date | string
 }
@@ -662,38 +1398,228 @@ export type AIAnalysisUpdateToOneWithWhereWithoutEmailInput = {
 
 export type AIAnalysisUpdateWithoutEmailInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAnalysisStatusFieldUpdateOperationsInput | $Enums.AnalysisStatus
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   urgency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActionable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   responseRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shortSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonForAttention?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actionRequired?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deadlineText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadlineConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eventEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eventLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventIsAllDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  analyzedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  modelProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  completionTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  user?: Prisma.UserUpdateOneRequiredWithoutAiAnalysesNestedInput
 }
 
 export type AIAnalysisUncheckedUpdateWithoutEmailInput = {
   id?: Prisma.StringFieldUpdateOperationsInput | string
+  userId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAnalysisStatusFieldUpdateOperationsInput | $Enums.AnalysisStatus
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   importance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   urgency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   isActionable?: Prisma.BoolFieldUpdateOperationsInput | boolean
   responseRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shortSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonForAttention?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actionRequired?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   senderContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deadlineText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadlineConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
   eventStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   eventEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eventLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventIsAllDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
   actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
-  analyzedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  modelProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  completionTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AIAnalysisCreateManyUserInput = {
+  id?: string
+  emailId: string
+  status?: $Enums.AnalysisStatus
+  retryCount?: number
+  lastError?: string | null
+  type?: string | null
+  category?: string | null
+  importance?: string | null
+  urgency?: string | null
+  isActionable?: boolean
+  responseRequired?: boolean
+  shortSummary?: string | null
+  fullSummary?: string | null
+  summary?: string | null
+  reasonForAttention?: string | null
+  actionRequired?: string | null
+  senderContext?: string | null
+  deadline?: Date | string | null
+  deadlineText?: string | null
+  deadlineConfidence?: string | null
+  eventTitle?: string | null
+  eventStart?: Date | string | null
+  eventEnd?: Date | string | null
+  eventLocation?: string | null
+  eventIsAllDay?: boolean
+  actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  modelProvider?: string | null
+  modelVersion?: string | null
+  promptVersion?: string | null
+  promptTokens?: number | null
+  completionTokens?: number | null
+  costUsd?: runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Date | string | null
+  createdAt?: Date | string
+  updatedAt?: Date | string
+}
+
+export type AIAnalysisUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAnalysisStatusFieldUpdateOperationsInput | $Enums.AnalysisStatus
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  importance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urgency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActionable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shortSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonForAttention?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actionRequired?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deadlineText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadlineConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eventEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eventLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventIsAllDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  modelProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  completionTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  email?: Prisma.EmailUpdateOneRequiredWithoutAnalysisNestedInput
+}
+
+export type AIAnalysisUncheckedUpdateWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  emailId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAnalysisStatusFieldUpdateOperationsInput | $Enums.AnalysisStatus
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  importance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urgency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActionable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shortSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonForAttention?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actionRequired?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deadlineText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadlineConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eventEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eventLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventIsAllDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  modelProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  completionTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+  updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
+}
+
+export type AIAnalysisUncheckedUpdateManyWithoutUserInput = {
+  id?: Prisma.StringFieldUpdateOperationsInput | string
+  emailId?: Prisma.StringFieldUpdateOperationsInput | string
+  status?: Prisma.EnumAnalysisStatusFieldUpdateOperationsInput | $Enums.AnalysisStatus
+  retryCount?: Prisma.IntFieldUpdateOperationsInput | number
+  lastError?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  type?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  category?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  importance?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  urgency?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  isActionable?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  responseRequired?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  shortSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  fullSummary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  summary?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  reasonForAttention?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  actionRequired?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  senderContext?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadline?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  deadlineText?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  deadlineConfidence?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventTitle?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventStart?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eventEnd?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+  eventLocation?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  eventIsAllDay?: Prisma.BoolFieldUpdateOperationsInput | boolean
+  actionItems?: Prisma.NullableJsonNullValueInput | runtime.InputJsonValue
+  modelProvider?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  modelVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptVersion?: Prisma.NullableStringFieldUpdateOperationsInput | string | null
+  promptTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  completionTokens?: Prisma.NullableIntFieldUpdateOperationsInput | number | null
+  costUsd?: Prisma.NullableDecimalFieldUpdateOperationsInput | runtime.Decimal | runtime.DecimalJsLike | number | string | null
+  analyzedAt?: Prisma.NullableDateTimeFieldUpdateOperationsInput | Date | string | null
   createdAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
   updatedAt?: Prisma.DateTimeFieldUpdateOperationsInput | Date | string
 }
@@ -703,118 +1629,220 @@ export type AIAnalysisUncheckedUpdateWithoutEmailInput = {
 export type AIAnalysisSelect<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   emailId?: boolean
+  userId?: boolean
+  status?: boolean
+  retryCount?: boolean
+  lastError?: boolean
+  type?: boolean
   category?: boolean
   importance?: boolean
   urgency?: boolean
   isActionable?: boolean
   responseRequired?: boolean
+  shortSummary?: boolean
+  fullSummary?: boolean
   summary?: boolean
+  reasonForAttention?: boolean
+  actionRequired?: boolean
   senderContext?: boolean
   deadline?: boolean
+  deadlineText?: boolean
+  deadlineConfidence?: boolean
   eventTitle?: boolean
   eventStart?: boolean
   eventEnd?: boolean
+  eventLocation?: boolean
+  eventIsAllDay?: boolean
   actionItems?: boolean
+  modelProvider?: boolean
+  modelVersion?: boolean
+  promptVersion?: boolean
+  promptTokens?: boolean
+  completionTokens?: boolean
+  costUsd?: boolean
   analyzedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   email?: boolean | Prisma.EmailDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aIAnalysis"]>
 
 export type AIAnalysisSelectCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   emailId?: boolean
+  userId?: boolean
+  status?: boolean
+  retryCount?: boolean
+  lastError?: boolean
+  type?: boolean
   category?: boolean
   importance?: boolean
   urgency?: boolean
   isActionable?: boolean
   responseRequired?: boolean
+  shortSummary?: boolean
+  fullSummary?: boolean
   summary?: boolean
+  reasonForAttention?: boolean
+  actionRequired?: boolean
   senderContext?: boolean
   deadline?: boolean
+  deadlineText?: boolean
+  deadlineConfidence?: boolean
   eventTitle?: boolean
   eventStart?: boolean
   eventEnd?: boolean
+  eventLocation?: boolean
+  eventIsAllDay?: boolean
   actionItems?: boolean
+  modelProvider?: boolean
+  modelVersion?: boolean
+  promptVersion?: boolean
+  promptTokens?: boolean
+  completionTokens?: boolean
+  costUsd?: boolean
   analyzedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   email?: boolean | Prisma.EmailDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aIAnalysis"]>
 
 export type AIAnalysisSelectUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetSelect<{
   id?: boolean
   emailId?: boolean
+  userId?: boolean
+  status?: boolean
+  retryCount?: boolean
+  lastError?: boolean
+  type?: boolean
   category?: boolean
   importance?: boolean
   urgency?: boolean
   isActionable?: boolean
   responseRequired?: boolean
+  shortSummary?: boolean
+  fullSummary?: boolean
   summary?: boolean
+  reasonForAttention?: boolean
+  actionRequired?: boolean
   senderContext?: boolean
   deadline?: boolean
+  deadlineText?: boolean
+  deadlineConfidence?: boolean
   eventTitle?: boolean
   eventStart?: boolean
   eventEnd?: boolean
+  eventLocation?: boolean
+  eventIsAllDay?: boolean
   actionItems?: boolean
+  modelProvider?: boolean
+  modelVersion?: boolean
+  promptVersion?: boolean
+  promptTokens?: boolean
+  completionTokens?: boolean
+  costUsd?: boolean
   analyzedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
   email?: boolean | Prisma.EmailDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }, ExtArgs["result"]["aIAnalysis"]>
 
 export type AIAnalysisSelectScalar = {
   id?: boolean
   emailId?: boolean
+  userId?: boolean
+  status?: boolean
+  retryCount?: boolean
+  lastError?: boolean
+  type?: boolean
   category?: boolean
   importance?: boolean
   urgency?: boolean
   isActionable?: boolean
   responseRequired?: boolean
+  shortSummary?: boolean
+  fullSummary?: boolean
   summary?: boolean
+  reasonForAttention?: boolean
+  actionRequired?: boolean
   senderContext?: boolean
   deadline?: boolean
+  deadlineText?: boolean
+  deadlineConfidence?: boolean
   eventTitle?: boolean
   eventStart?: boolean
   eventEnd?: boolean
+  eventLocation?: boolean
+  eventIsAllDay?: boolean
   actionItems?: boolean
+  modelProvider?: boolean
+  modelVersion?: boolean
+  promptVersion?: boolean
+  promptTokens?: boolean
+  completionTokens?: boolean
+  costUsd?: boolean
   analyzedAt?: boolean
   createdAt?: boolean
   updatedAt?: boolean
 }
 
-export type AIAnalysisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "emailId" | "category" | "importance" | "urgency" | "isActionable" | "responseRequired" | "summary" | "senderContext" | "deadline" | "eventTitle" | "eventStart" | "eventEnd" | "actionItems" | "analyzedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["aIAnalysis"]>
+export type AIAnalysisOmit<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = runtime.Types.Extensions.GetOmit<"id" | "emailId" | "userId" | "status" | "retryCount" | "lastError" | "type" | "category" | "importance" | "urgency" | "isActionable" | "responseRequired" | "shortSummary" | "fullSummary" | "summary" | "reasonForAttention" | "actionRequired" | "senderContext" | "deadline" | "deadlineText" | "deadlineConfidence" | "eventTitle" | "eventStart" | "eventEnd" | "eventLocation" | "eventIsAllDay" | "actionItems" | "modelProvider" | "modelVersion" | "promptVersion" | "promptTokens" | "completionTokens" | "costUsd" | "analyzedAt" | "createdAt" | "updatedAt", ExtArgs["result"]["aIAnalysis"]>
 export type AIAnalysisInclude<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   email?: boolean | Prisma.EmailDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type AIAnalysisIncludeCreateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   email?: boolean | Prisma.EmailDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 export type AIAnalysisIncludeUpdateManyAndReturn<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   email?: boolean | Prisma.EmailDefaultArgs<ExtArgs>
+  user?: boolean | Prisma.UserDefaultArgs<ExtArgs>
 }
 
 export type $AIAnalysisPayload<ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs> = {
   name: "AIAnalysis"
   objects: {
     email: Prisma.$EmailPayload<ExtArgs>
+    user: Prisma.$UserPayload<ExtArgs>
   }
   scalars: runtime.Types.Extensions.GetPayloadResult<{
     id: string
     emailId: string
+    userId: string
+    status: $Enums.AnalysisStatus
+    retryCount: number
+    lastError: string | null
+    type: string | null
     category: string | null
     importance: string | null
     urgency: string | null
     isActionable: boolean
     responseRequired: boolean
+    shortSummary: string | null
+    fullSummary: string | null
     summary: string | null
+    reasonForAttention: string | null
+    actionRequired: string | null
     senderContext: string | null
     deadline: Date | null
+    deadlineText: string | null
+    deadlineConfidence: string | null
     eventTitle: string | null
     eventStart: Date | null
     eventEnd: Date | null
+    eventLocation: string | null
+    eventIsAllDay: boolean
     actionItems: runtime.JsonValue | null
-    analyzedAt: Date
+    modelProvider: string | null
+    modelVersion: string | null
+    promptVersion: string | null
+    promptTokens: number | null
+    completionTokens: number | null
+    costUsd: runtime.Decimal | null
+    analyzedAt: Date | null
     createdAt: Date
     updatedAt: Date
   }, ExtArgs["result"]["aIAnalysis"]>
@@ -1212,6 +2240,7 @@ readonly fields: AIAnalysisFieldRefs;
 export interface Prisma__AIAnalysisClient<T, Null = never, ExtArgs extends runtime.Types.Extensions.InternalArgs = runtime.Types.Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
   readonly [Symbol.toStringTag]: "PrismaPromise"
   email<T extends Prisma.EmailDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.EmailDefaultArgs<ExtArgs>>): Prisma.Prisma__EmailClient<runtime.Types.Result.GetResult<Prisma.$EmailPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+  user<T extends Prisma.UserDefaultArgs<ExtArgs> = {}>(args?: Prisma.Subset<T, Prisma.UserDefaultArgs<ExtArgs>>): Prisma.Prisma__UserClient<runtime.Types.Result.GetResult<Prisma.$UserPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
   /**
    * Attaches callbacks for the resolution and/or rejection of the Promise.
    * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -1243,18 +2272,37 @@ export interface Prisma__AIAnalysisClient<T, Null = never, ExtArgs extends runti
 export interface AIAnalysisFieldRefs {
   readonly id: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly emailId: Prisma.FieldRef<"AIAnalysis", 'String'>
+  readonly userId: Prisma.FieldRef<"AIAnalysis", 'String'>
+  readonly status: Prisma.FieldRef<"AIAnalysis", 'AnalysisStatus'>
+  readonly retryCount: Prisma.FieldRef<"AIAnalysis", 'Int'>
+  readonly lastError: Prisma.FieldRef<"AIAnalysis", 'String'>
+  readonly type: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly category: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly importance: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly urgency: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly isActionable: Prisma.FieldRef<"AIAnalysis", 'Boolean'>
   readonly responseRequired: Prisma.FieldRef<"AIAnalysis", 'Boolean'>
+  readonly shortSummary: Prisma.FieldRef<"AIAnalysis", 'String'>
+  readonly fullSummary: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly summary: Prisma.FieldRef<"AIAnalysis", 'String'>
+  readonly reasonForAttention: Prisma.FieldRef<"AIAnalysis", 'String'>
+  readonly actionRequired: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly senderContext: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly deadline: Prisma.FieldRef<"AIAnalysis", 'DateTime'>
+  readonly deadlineText: Prisma.FieldRef<"AIAnalysis", 'String'>
+  readonly deadlineConfidence: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly eventTitle: Prisma.FieldRef<"AIAnalysis", 'String'>
   readonly eventStart: Prisma.FieldRef<"AIAnalysis", 'DateTime'>
   readonly eventEnd: Prisma.FieldRef<"AIAnalysis", 'DateTime'>
+  readonly eventLocation: Prisma.FieldRef<"AIAnalysis", 'String'>
+  readonly eventIsAllDay: Prisma.FieldRef<"AIAnalysis", 'Boolean'>
   readonly actionItems: Prisma.FieldRef<"AIAnalysis", 'Json'>
+  readonly modelProvider: Prisma.FieldRef<"AIAnalysis", 'String'>
+  readonly modelVersion: Prisma.FieldRef<"AIAnalysis", 'String'>
+  readonly promptVersion: Prisma.FieldRef<"AIAnalysis", 'String'>
+  readonly promptTokens: Prisma.FieldRef<"AIAnalysis", 'Int'>
+  readonly completionTokens: Prisma.FieldRef<"AIAnalysis", 'Int'>
+  readonly costUsd: Prisma.FieldRef<"AIAnalysis", 'Decimal'>
   readonly analyzedAt: Prisma.FieldRef<"AIAnalysis", 'DateTime'>
   readonly createdAt: Prisma.FieldRef<"AIAnalysis", 'DateTime'>
   readonly updatedAt: Prisma.FieldRef<"AIAnalysis", 'DateTime'>
