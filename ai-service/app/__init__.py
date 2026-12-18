@@ -1,0 +1,1 @@
+"""OneMail AI service package."""
