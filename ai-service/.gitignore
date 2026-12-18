@@ -1,0 +1,17 @@
+# Virtual environment
+.venv/
+
+# Environment and secret files
+.env*
+!.env.example
+
+# Python bytecode and caches
+__pycache__/
+*.pyc
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Coverage artifacts
+.coverage
+htmlcov/
